@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Моя первая программа</title>
+  <style>
+    body {
+      background: #1b2838;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 80px;
+      overflow: hidden;
+    }
+    button {
+      background: #ff9800;
+      color: white;
+      border: none;
+      padding: 15px 30px;
+      font-size: 20px;
+      border-radius: 12px;
+      cursor: pointer;
+    }
+    .snow {
+      position: fixed;
+      top: -20px;
+      font-size: 24px;
+      animation: fall 3s linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh); }
+    }
+  </style>
+</head>
+<body>
+  <h1 id="title">Привет! Это моя первая страница с кодом</h1>
+  <button onclick="magic()">Нажми на меня</button>
+
+  <script>
+    function magic() {
+      document.getElementById('title').innerText = 'Ура! Код заработал! ❄️';
+      for (let i = 0; i < 25; i++) {
+        let s = document.createElement('div');
+        s.className = 'snow';
+        s.innerText = '❄️';
+        s.style.left = Math.random() * 100 + 'vw';
+        s.style.animationDuration = (2 + Math.random() * 2) + 's';
+        document.body.appendChild(s);
+      }
+    }
+  </script>
+</body>
+</html>
